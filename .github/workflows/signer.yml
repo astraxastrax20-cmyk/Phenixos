@@ -4,7 +4,7 @@ permissions:
   contents: write
 jobs:
   signer:
-    runs-on: macos-latest
+    runs-on: macos-26
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
