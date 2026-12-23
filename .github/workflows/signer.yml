@@ -1,0 +1,28 @@
+name: Signer
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  signer:
+    runs-on: macos-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Installer zsign
+        run: brew install zsign
+      - name: Télécharger l'IPA
+        run: gh release download v1 -p Phenix.ipa
+      - name: Signer
+        env:
+          P12: ${{ secrets.P12_BASE64 }}
+          PROFIL: ${{ secrets.PROFIL_BASE64 }}
+          MDP: ${{ secrets.P12_PASSWORD }}
+        run: |
+          echo "$P12" | base64 -D > cert.p12
+          echo "$PROFIL" | base64 -D > cert.mobileprovision
+          unzip -q Phenix.ipa -d app
+          rm -rf app/Payload/*.app/PlugIns app/Payload/*.app/Watch
+          zsign -k cert.p12 -p "$MDP" -m cert.mobileprovision -b app.spinach4448.grapefruit6740 -o Phenix-signed.ipa app
+      - name: Publier
+        run: gh release upload v1 Phenix-signed.ipa --clobber
