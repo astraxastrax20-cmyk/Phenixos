@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Installer l’app</title>
+<style>
+:root{color-scheme:light dark;--bg:#eef2f8;--fg:#101a33;--b:#2547d0}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1430;--fg:#eef2ff;--b:#5c7cff}}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 -apple-system,sans-serif;padding:48px 24px;max-width:460px;margin-inline:auto}
+h1{font-size:34px;line-height:1.15}
+a{display:block;background:var(--b);color:#fff;text-align:center;padding:18px;border-radius:14px;font-weight:700;text-decoration:none;margin:32px 0}
+</style></head><body>
+<h1>Installer l’app</h1>
+<p>Ouvre cette page dans Safari, touche le bouton, puis confirme avec « Installer ».</p>
+<a id="go" href="#">Installer</a>
+<p>L’icône apparaît ensuite sur l’écran d’accueil. Si l’app ne s’ouvre pas, vérifie Réglages → Général → VPN et gestion de l’appareil.</p>
+<script>
+document.getElementById('go').href='itms-services://?action=download-manifest&url='+encodeURIComponent(new URL('manifest.plist',location.href).href);
+</script>
+</body></html>
